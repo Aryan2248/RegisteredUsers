@@ -8,7 +8,7 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("http://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/allusers")
+      .get("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/allusers")
       .then((res) => setUsers(res.data))
       .catch((err) => console.error(err));
   }, []);
@@ -24,11 +24,11 @@ function App() {
   };
 
     axios
-      .post("http://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/register", payload)
+      .post("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/register", payload)
       .then(() => {
         alert("User Registered Successfully");
         e.target.reset();
-        return axios.get("http://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/allusers");
+        return axios.get("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/allusers");
       })
       .then((res) => setUsers(res.data))
       .catch((err) => console.error(err));
