@@ -29,7 +29,7 @@ function App() {
       .post("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/register", payload)
       .then(() => {
         alert("User Registered Successfully");
-        console.log("Success:", res);
+        console.log("Success:")
         e.target.reset();
         return axios.get("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/allusers");
       })
