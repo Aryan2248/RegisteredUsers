@@ -15,6 +15,7 @@ function App() {
 
   const submitHandler = (e) => {
   e.preventDefault();
+  console.log("Submit clicked");
 
   const payload = {
     firstName: e.target.firstName.value,
@@ -22,11 +23,13 @@ function App() {
     email: e.target.email.value,
     password: e.target.password.value,
   };
+  console.log("Payload:", payload);
 
     axios
       .post("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/register", payload)
       .then(() => {
         alert("User Registered Successfully");
+        console.log("Success:", res);
         e.target.reset();
         return axios.get("https://userregistration-env.eba-jarvpaik.eu-north-1.elasticbeanstalk.com/allusers");
       })
@@ -100,7 +103,7 @@ function App() {
                       key={u.id}
                       className="border rounded p-2 mb-2"
                     >
-                      <strong>{u.name}</strong>
+                      <strong>{u.firstName} {u.lastName}</strong>
                       <div className="text-muted">
                         {u.email}
                       </div>
